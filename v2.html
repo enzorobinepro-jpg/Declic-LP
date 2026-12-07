@@ -4,242 +4,185 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Déclic — Avant notre échange</title>
-<meta name="description" content="Ta préparation en 5 minutes avant ton rendez-vous avec Déclic Entrepreneurs." />
+<meta name="description" content="Avant notre échange : l'interview de Jérôme Jonnard dans Le Figaro, les avis de nos clients et l'écosystème Déclic." />
 <meta name="robots" content="noindex" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-/* VOICE : direct, en « tu », comme Jérôme en rendez-vous — on prépare, on tranche, on rassure.
-   IDEA : un dossier de préparation qu'on ouvre avant le call : 3 étapes cochées, puis on arrive prêt.
-   PICTURE : les 4 idées reçues barrées, une par carte, chacune avec la réponse de Jérôme.
+/* VOICE : direct, en « tu », preuves avant les mots — page envoyée avant le call de closing.
+   IDEA : un dossier de preuves compact, lisible quasiment sans scroller.
+   PICTURE : l'interview du Figaro en grand dès le premier écran.
    COLOUR and TYPE : marine Déclic #11202f, orange #f7a01a, gris clair #f2f4f7 ; Poppins (marque).
-   LAYOUT : en-tête marine, étapes numérotées, écosystème, avis vidéo, formulaire orange en bas. */
-:root{
-  --navy:#11202f;--navy-2:#1b2f45;--orange:#f7a01a;--orange-d:#e08a00;
-  --bg:#f2f4f7;--card:#fff;--ink:#11202f;--muted:#5b6878;--line:#e1e6ec;
-  --r:28px;--maxw:1080px;color-scheme:light
-}
+   LAYOUT : Figaro → avis clients défilants → Déclic en vrai (Tour + Panique) → partenaires défilants. */
+:root{--navy:#11202f;--navy-2:#1c3047;--orange:#f7a01a;--bg:#f2f4f7;--ink:#11202f;--muted:#5b6878;--line:#e1e6ec;--r:26px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 p{margin:0}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(3.5vw,16px)}
 .or{color:var(--orange)}
+.k{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--orange)}
 
-/* bandeau haut */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;text-decoration:none}
-.brand img{height:44px;border-radius:12px}
-.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--muted)}
-.when{font-size:14px;color:var(--muted);text-align:right}
+/* barre du haut */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;line-height:1.1}
+.brand img{height:38px;border-radius:10px}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+.top p{font-size:13.5px;color:var(--muted)}
 
-/* hero */
-.hero{background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
-.hero h1{font-size:clamp(32px,5vw,52px);font-weight:700;line-height:1.05}
-.hero p{color:#c8d2dd;margin-top:18px;max-width:540px}
-.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
-.steps a{display:flex;align-items:center;gap:14px;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 16px;min-height:44px;transition:background .2s}
-.steps a:hover,.steps a:focus-visible{background:rgba(255,255,255,.12)}
-.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:14px}
-.steps span{font-weight:600}.steps em{font-style:normal;color:#8fa0b3;font-size:14px;margin-left:auto;white-space:nowrap}
-.jj{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden}
-.jj img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:top}
-.jj div{padding:18px 20px}
-.jj b{font-size:18px}.jj p{color:var(--muted);margin-top:4px;font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tags span{font-size:12.5px;font-weight:600;background:var(--bg);border-radius:99px;padding:4px 10px}
+/* premier écran : Figaro */
+.hero{background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(22px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3.5vw,44px);align-items:center}
+.hero h1{font-size:clamp(28px,3.8vw,46px);font-weight:700}
+.hero .lead{color:#c8d2dd;margin-top:14px;max-width:460px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 12px;white-space:nowrap}
+.chips b{color:var(--orange)}
+.cap{font-size:13px;color:#8fa0b3;margin-top:10px}
 
-/* sections */
-.sec{padding:clamp(44px,6vw,76px) 0 0}
-.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:26px}
-.head h2{font-size:clamp(24px,3.4vw,34px);font-weight:700}
-.head p{color:var(--muted);margin-top:8px;max-width:640px}
-.head .num{width:38px;height:38px;font-size:17px;margin-top:2px}
+/* lecteurs vidéo (lecture sur place) */
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--navy-2);cursor:pointer;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.player .pl{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transition:transform .2s}
+.player .pl::after{content:"";border-left:20px solid var(--navy);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.player:hover .pl,.player:focus-visible .pl{transform:scale(1.08)}
+.player:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.player .tag{position:absolute;left:14px;top:14px;background:#fff;color:var(--navy);font-weight:700;font-size:13px;border-radius:10px;padding:5px 10px;line-height:1.15}
+.player .tag small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.player.empty{cursor:default;background:linear-gradient(150deg,var(--navy-2),var(--navy))}
+.player.empty .pl{background:rgba(255,255,255,.14)}.player.empty .pl::after{border-left-color:#fff}
+.player .soon{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:13px;color:#c8d2dd}
 
-/* idées reçues */
-.myths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.myth{background:var(--card);border-radius:24px;padding:26px;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.myth .lab{font-size:13px;font-weight:600;color:var(--muted)}
-.myth h3{font-size:21px;font-weight:700}
-.myth h3 s{text-decoration-color:var(--orange);text-decoration-thickness:3px;color:var(--muted);font-weight:600;display:block;font-size:16px;margin-bottom:6px}
-.myth p{color:#344253;font-size:15.5px}
-.myth ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.myth li{font-size:15px;color:#344253;padding-left:26px;position:relative}
-.myth li::before{content:"✕";position:absolute;left:0;top:0;color:var(--orange);font-weight:700}
-.myth li b{color:var(--ink)}
-.soon{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--navy);background:#fff6e6;border-radius:14px;padding:10px 14px}
-.soon i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
-.soon i::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+/* titres de section */
+.sec{margin-top:clamp(26px,3.5vw,40px)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.sh h2{font-size:clamp(22px,2.6vw,30px);font-weight:700}
+.sh p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.stars{color:var(--orange);letter-spacing:3px;font-size:17px}
 
-/* écosystème */
-.eco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tile{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;min-height:250px;position:relative;overflow:hidden}
-.tile h3{font-size:22px;font-weight:700}
-.tile p{font-size:15px}
-.tile .k{font-size:12.5px;font-weight:700;letter-spacing:.06em}
-.t-tour{background:var(--navy);color:#fff}.t-tour p{color:#c8d2dd}.t-tour .k{color:var(--orange)}
-.t-pan{background:var(--orange);color:var(--navy)}
-.t-fig{background:#fff;border:1px solid var(--line)}.t-fig p{color:var(--muted)}
-.t-fig img{border-radius:14px;aspect-ratio:16/9;object-fit:cover;margin-top:auto}
-.pins{position:absolute;right:-20px;bottom:-30px;width:170px;opacity:.9}
-.badge{display:inline-block;align-self:flex-start;background:var(--navy);color:#fff;border-radius:99px;font-size:12px;font-weight:600;padding:4px 12px;margin-top:auto}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
-.stat b{display:block;font-size:clamp(24px,3vw,32px);font-weight:700;white-space:nowrap}
-.stat span{font-size:14px;color:var(--muted)}
+/* bandeaux défilants */
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:slide var(--t,40s) linear infinite}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
 
-/* avis */
-.reviews{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3.5vw,36px)}
-.stars{color:var(--orange);letter-spacing:3px;font-size:18px}
-.vids{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 2px 6px;margin-top:4px}
-.vid{flex:0 0 clamp(190px,30%,240px);scroll-snap-align:start;aspect-ratio:9/14;border-radius:20px;background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:16px;position:relative}
-.vid .play{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;align-self:center;margin-top:30%}
-.vid .play::after{content:"";border-left:16px solid var(--navy);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
-.vid b{font-size:14px}.vid small{display:block;color:#a9b6c4;font-size:12.5px}
-.navs{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-.navs button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font:inherit;font-size:18px;cursor:pointer;color:var(--navy)}
-.navs button:focus-visible,.steps a:focus-visible,.cta button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* avis clients (encadrés vides en attendant les vidéos) */
+.rev{width:clamp(240px,26vw,300px);flex:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px 10px 14px}
+.rev .player{border-radius:14px;box-shadow:none}
+.rev .pl{width:46px;height:46px}.rev .pl::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+.rev .meta{padding:12px 6px 0;display:grid;gap:7px}
+.rev .ln{height:10px;border-radius:6px;background:#e9edf2}
+.rev .ln.a{width:55%;height:12px;background:#dfe4ea}.rev .ln.b{width:80%}.rev .ln.c{width:35%}
 
-/* CTA formulaire */
-.cta{background:var(--orange);border-radius:var(--r);padding:clamp(28px,5vw,56px);margin-top:clamp(44px,6vw,76px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
-.cta h2{font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--navy)}
-.cta .intro p{margin-top:14px;color:#3a2a08;max-width:420px}
-.cta .k{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.06em}
-.cta form{background:rgba(255,255,255,.28);border-radius:22px;padding:22px;display:grid;gap:16px}
-.cta label{font-weight:600;font-size:15px;color:var(--navy);display:grid;gap:6px}
-.cta textarea{font:inherit;font-size:16px;border:0;border-radius:14px;padding:12px 14px;min-height:74px;resize:vertical;background:#fff;color:var(--ink)}
-.cta textarea:focus{outline:3px solid var(--navy)}
-.cta button{justify-self:start;font:inherit;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:99px;padding:14px 26px;min-height:48px;cursor:pointer}
-.cta .note{font-size:13.5px;color:var(--navy);font-weight:500}
-.msg{display:none;background:#fff;border-radius:14px;padding:12px 14px;font-size:14.5px}
-.guar{margin-top:18px;font-size:14px;font-weight:600;color:var(--navy)}
+/* Déclic en vrai */
+.real{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border-radius:var(--r);padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:clamp(22px,2.3vw,28px);font-weight:700}
+.card p{font-size:15px}
+.tour{background:var(--navy);color:#fff}.tour p{color:#c8d2dd}
+.pan{background:#fff;border:1px solid var(--line)}.pan p{color:var(--muted)}
+.pan .k{color:var(--navy)}
+.pan .k b{background:var(--orange);color:var(--navy);border-radius:6px;padding:1px 7px;margin-left:4px}
+.photos{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:10px;flex:1;min-height:190px}
+.ph{border-radius:14px;background:rgba(255,255,255,.07);border:1.5px dashed rgba(255,255,255,.22);display:grid;place-items:center;font-size:12.5px;color:#8fa0b3}
+.ph:first-child{grid-row:span 2}
+.pins{display:flex;gap:6px;align-items:center;font-size:13px;color:#c8d2dd}
+.pins svg{width:14px;height:18px;fill:var(--orange)}
 
-footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 0 44px}
-.draft{background:#fff6e6;color:#6b4a00;font-size:13px;text-align:center;padding:8px 16px}
+/* partenaires */
+.partners{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.6vw,28px) 0}
+.partners .sh{padding:0 clamp(18px,2.6vw,28px)}
+.logo{flex:none;width:180px;height:84px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:10px 18px;overflow:hidden}
+.logo img{max-height:40px;max-width:140px;width:auto;object-fit:contain}
+.logo.big img{max-height:84px;max-width:170px}
+.logo.sm img{max-height:32px}
 
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
+.draft{background:#fff6e6;color:#6b4a00;font-size:12.5px;text-align:center;padding:6px 16px}
 
-@media(max-width:900px){
-  .hero,.cta{grid-template-columns:minmax(0,1fr)}
-  .jj{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}
-  .jj img{aspect-ratio:1;height:100%}
-  .eco{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto;-webkit-mask:none;mask:none}}
+@media(max-width:880px){
+  .hero,.real{grid-template-columns:minmax(0,1fr)}
+  .hero .player{order:-1}
 }
 @media(max-width:600px){
-  .myths{grid-template-columns:minmax(0,1fr)}
-  .when{display:none}
-  .steps em{display:none}
-  .myth{padding:22px}
+  .top p{display:none}
+  .rev{width:230px}.logo{width:140px;height:64px}
+  .photos{min-height:160px}
 }
 </style>
 </head>
 <body>
 
-<div class="draft">Maquette v2 — textes provisoires en attendant les vidéos de Jérôme</div>
+<div class="draft">Maquette V1 — avis clients et photos du Tour à venir</div>
 
 <div class="wrap">
   <header class="top">
     <a class="brand" href="https://www.declic-entrepreneurs.fr/"><img src="assets/logo.jpg" alt="" /><span>DÉCLIC<small>ENTREPRENEURS</small></span></a>
-    <p class="when">Ta préparation avant le rendez-vous</p>
+    <p>À regarder avant notre échange</p>
   </header>
 
+  <!-- 1. FIGARO -->
   <section class="hero">
     <div>
-      <h1>Avant notre échange, <span class="or">ta préparation en 5&nbsp;minutes.</span></h1>
-      <p>Lis ça tranquillement avant le rendez-vous. Le but&nbsp;: qu'on ne perde pas de temps sur les idées reçues, et qu'on avance vraiment sur <b>ton</b> cas.</p>
-      <ul class="steps">
-        <li><a href="#idees"><span class="num">1</span><span>Les 4 idées reçues qui te freinent</span><em>3 min</em></a></li>
-        <li><a href="#avis"><span class="num">2</span><span>Ils l'ont fait avant toi</span><em>1 min</em></a></li>
-        <li><a href="#prepa"><span class="num">3</span><span>Tes 3 réponses pour arriver au clair</span><em>1 min</em></a></li>
-      </ul>
-    </div>
-    <aside class="jj">
-      <img src="assets/jerome.jpg" alt="Jérôme Jonnard" />
-      <div>
-        <b>Jérôme Jonnard</b>
-        <p>Fondateur de Déclic Entrepreneurs. Il a vu la fiscalité des deux côtés de la barrière.</p>
-        <div class="tags"><span>Ex-contrôleur des impôts</span><span>Ex-URSSAF</span><span>Expert-comptable</span></div>
+      <span class="k">VU DANS LE FIGARO ÉCONOMIE</span>
+      <h1 style="margin-top:10px">Avant notre échange, <span class="or">découvre qui va t'accompagner.</span></h1>
+      <p class="lead">Jérôme Jonnard, ancien contrôleur des impôts, explique au Figaro ce qu'on ne dit jamais aux entrepreneurs sur leur fiscalité.</p>
+      <div class="chips">
+        <span><b>2 000+</b> entrepreneurs accompagnés</span>
+        <span><b>30,7 M€</b> économisés</span>
+        <span><b>4,9/5</b> satisfaction</span>
       </div>
-    </aside>
+    </div>
+    <div>
+      <div class="player" id="figaro" role="button" tabindex="0" aria-label="Lire l'interview de Jérôme Jonnard dans Le Figaro">
+        <img src="assets/figaro-poster.jpg" alt="" />
+        <span class="tag">Le Figaro<small>Économie</small></span>
+        <span class="pl"></span>
+      </div>
+      <p class="cap">L'interview de Jérôme Jonnard · Le Figaro Économie</p>
+    </div>
   </section>
 
-  <!-- ÉTAPE 1 -->
-  <section class="sec" id="idees">
-    <div class="head rv"><span class="num">1</span><div>
-      <h2>Les 4 idées reçues qu'on entend avant chaque rendez-vous</h2>
-      <p>Si l'une d'elles te trotte dans la tête, c'est normal. Voici ce que Jérôme y répond.</p>
-    </div></div>
-
-    <div class="myths" id="mythList"></div>
-  </section>
-
-  <!-- ÉCOSYSTÈME -->
+  <!-- 2. AVIS CLIENTS -->
   <section class="sec">
-    <div class="head rv"><div>
-      <h2>Déclic, ce n'est pas qu'un écran</h2>
-      <p>Tu ne parles pas à une page internet : derrière, il y a une équipe qui se déplace, rencontre et intervient sur le terrain.</p>
-    </div></div>
-    <div class="eco">
-      <article class="tile t-tour rv">
-        <span class="k">DÉCLIC TOUR</span>
-        <h3>Une ville de France chaque mois</h3>
-        <p>Des rencontres en vrai entre entrepreneurs, pour se retrouver, partager ses expériences et prendre du recul.</p>
-        <svg class="pins" viewBox="0 0 170 150" aria-hidden="true"><g fill="#f7a01a"><use href="#pin" x="20" y="40"/><use href="#pin" x="70" y="10"/><use href="#pin" x="110" y="55"/><use href="#pin" x="55" y="80"/><use href="#pin" x="120" y="100"/></g><defs><path id="pin" d="M12 0a12 12 0 0 1 12 12c0 9-12 22-12 22S0 21 0 12A12 12 0 0 1 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></defs></svg>
-      </article>
-      <article class="tile t-pan rv">
-        <span class="k">DÉCLIC EN PANIQUE</span>
-        <h3>La série où l'on relève des entreprises en difficulté</h3>
-        <p>On intervient chez des entrepreneurs au bord de la faillite pour les aider à sauver leur entreprise.</p>
-        <span class="badge">Bientôt disponible</span>
-      </article>
-      <article class="tile t-fig rv">
-        <span class="k">VU DANS LE FIGARO</span>
-        <h3>Jérôme interviewé par Le Figaro Économie</h3>
-        <a href="https://www.lefigaro.fr/economie/reprendre-la-main-sur-sa-fiscalite-le-plaidoyer-de-jerome-jonnard-20251219"><img src="assets/figaro-poster.jpg" alt="Interview de Jérôme Jonnard dans Le Figaro" /></a>
-      </article>
+    <div class="sh">
+      <div><h2>Ils l'ont fait avant toi</h2><p>Des entrepreneurs racontent leur avant / après, en vidéo.</p></div>
+      <span class="stars" aria-label="5 étoiles">★★★★★</span>
     </div>
-    <div class="stats rv">
-      <div class="stat"><b>2 000+</b><span>entrepreneurs accompagnés</span></div>
-      <div class="stat"><b>30,7 M€</b><span>économisés au total</span></div>
-      <div class="stat"><b>4,9/5</b><span>satisfaction client</span></div>
-      <div class="stat"><b>2014</b><span>depuis</span></div>
+    <div class="marquee" style="--t:45s"><div class="track" id="revs"></div></div>
+  </section>
+
+  <!-- 3. DÉCLIC EN VRAI -->
+  <section class="sec">
+    <div class="sh"><div><h2>Mais Déclic, ce n'est pas seulement derrière un écran. <span class="or">C'est aussi en vrai.</span></h2></div></div>
+    <div class="real">
+      <article class="card tour">
+        <span class="k">DÉCLIC TOUR · LES RENCONTRES ENTRE ENTREPRENEURS</span>
+        <h3>Le prochain déclic. <span class="or">Ensemble. En vrai.</span></h3>
+        <p>Chaque mois, une étape en France. On quitte les écrans pour se retrouver, partager nos expériences et prendre du recul sur la vie d'entrepreneur.</p>
+        <div class="photos"><div class="ph">Photo du Tour</div><div class="ph">Photo</div><div class="ph">Photo</div></div>
+        <div class="pins"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 0a12 12 0 0 1 12 12c0 9-12 20-12 20S0 21 0 12A12 12 0 0 1 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Une ville de France chaque mois</div>
+      </article>
+      <article class="card pan">
+        <span class="k">LA SÉRIE <b>DÉCLIC EN PANIQUE</b></span>
+        <h3>Quand l'entreprise vacille, par où commencer&nbsp;?</h3>
+        <p>Une facture attend, un client tarde à payer, et les décisions s'accumulent. Avec Déclic en Panique, nous allons chez des entrepreneurs en difficulté pour les aider à sauver leur entreprise.</p>
+        <div class="player empty" id="panique" data-src="assets/declic-en-panique.mp4" aria-label="Lire la bande-annonce de Déclic en Panique">
+          <span class="pl"></span><span class="soon">Bande-annonce à intégrer</span>
+        </div>
+        <p class="cap" style="color:var(--muted);margin-top:-4px">La bande-annonce · Déclic en Panique</p>
+      </article>
     </div>
   </section>
 
-  <!-- ÉTAPE 2 -->
-  <section class="sec" id="avis">
-    <div class="head rv"><span class="num">2</span><div>
-      <h2>Ils l'ont fait avant toi</h2>
-      <p>Des entrepreneurs qui avaient les mêmes doutes que toi racontent leur avant / après, en vidéo.</p>
-    </div></div>
-    <div class="reviews rv">
-      <div class="stars" aria-label="5 étoiles">★★★★★</div>
-      <div class="vids" id="vids"></div>
-      <div class="navs"><button type="button" data-d="-1" aria-label="Précédent">←</button><button type="button" data-d="1" aria-label="Suivant">→</button></div>
-    </div>
-  </section>
-
-  <!-- ÉTAPE 3 -->
-  <section class="cta" id="prepa">
-    <div class="intro">
-      <span class="k">ÉTAPE 3 · À TOI DE JOUER</span>
-      <h2>Prends 2 minutes pour arriver au clair</h2>
-      <p>Écris-le maintenant, pendant que c'est frais. Ton conseiller lira tes réponses avant le rendez-vous, et on ira droit au but sur <b>ton</b> cas.</p>
-      <p class="guar">✓ Garantie de résultat : risque zéro sur ton accompagnement.</p>
-    </div>
-    <form id="f" novalidate>
-      <label>D'ici 12 mois, je veux avoir réglé…<textarea name="objectif" placeholder="Ex. : arrêter de donner la moitié de ce que je gagne à l'URSSAF"></textarea></label>
-      <label>Ce qui me freine encore aujourd'hui…<textarea name="frein" placeholder="Ex. : j'ai peur que la société coûte plus cher"></textarea></label>
-      <label>La question que je veux absolument poser…<textarea name="question" placeholder="Ex. : combien je peux vraiment économiser dans mon cas ?"></textarea></label>
-      <button type="submit">J'arrive préparé →</button>
-      <p class="msg" id="msg" role="status">Maquette : c'est ici que le formulaire GHL sera branché. Les réponses arriveront sur la fiche du prospect pour les setters et closers.</p>
-    </form>
+  <!-- 4. PARTENAIRES -->
+  <section class="sec partners">
+    <div class="sh"><div><h2>Mais Déclic, c'est aussi <span class="or">une équipe de partenaires.</span></h2></div></div>
+    <div class="marquee" style="--t:28s"><div class="track" id="parts"></div></div>
   </section>
 </div>
 
@@ -247,47 +190,42 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 0 44px}
 
 <script>
 {
-  const myths = [
-    {lab:"Idée reçue n°1 · La société", wrong:"« Passer en société, c'est cher, compliqué et risqué. »", title:"Ce qu'on te répète sur la société est souvent faux.",
-     list:[["Ça coûte plus cher","on compare les frais à ce que tu économises : c'est ce chiffre qu'on pose ensemble."],
-           ["C'est compliqué","on s'occupe de la mise en place avec toi, étape par étape."],
-           ["Mon argent sera bloqué","on voit ensemble comment te rémunérer et utiliser ton argent comme tu veux."],
-           ["Je n'ai pas assez de charges","le volume de charges n'est pas le seul critère, on regarde ta situation réelle."],
-           ["Je vais me faire contrôler","un ex-contrôleur des impôts te dit ce qui déclenche vraiment un contrôle."]]},
-    {lab:"Idée reçue n°2 · Le comptable", wrong:"« Il faut que j'en parle à mon comptable d'abord. »", title:"Ton comptable tient tes comptes. Il ne construit pas ta stratégie.",
-     text:"Ton comptable fait un travail essentiel : sécuriser tes obligations. Mais bâtir une optimisation sur-mesure, ce n'est ni son métier ni sa mission. S'il ne te l'a jamais proposée en plusieurs années, il ne le fera pas après notre échange. On ne le remplace pas : on ajoute la couche stratégique qui change ce que tu gardes vraiment."},
-    {lab:"Idée reçue n°3 · Le bon moment", wrong:"« Je verrai plus tard, ce n'est pas le bon moment. »", title:"Le toi de dans 12 mois te remerciera d'avoir décidé aujourd'hui.",
-     text:"Fin d'année, élections, « quand j'aurai plus de chiffre »… Il y aura toujours une raison d'attendre, et chaque mois d'attente, c'est de l'argent qui part. Un chef d'entreprise ne subit pas sa fiscalité : il la pilote. Le rendez-vous, c'est le moment où tu passes de l'un à l'autre."},
-    {lab:"Idée reçue n°4 · L'entourage", wrong:"« J'en parle d'abord à mes amis entrepreneurs, à mon conjoint. »", title:"Ceux qui t'entourent n'ont pas ton dossier entre les mains.",
-     text:"Ton ami entrepreneur a une autre activité, un autre chiffre, une autre situation familiale. Son expérience ne dit rien de la tienne. Si ton conjoint compte dans la décision, le plus simple est qu'il soit présent au rendez-vous : il aura les vraies réponses, pas un résumé."}
-  ];
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById('mythList').innerHTML = myths.map(m => `
-    <article class="myth rv">
-      <span class="lab">${esc(m.lab)}</span>
-      <h3><s>${esc(m.wrong)}</s>${esc(m.title)}</h3>
-      ${m.list ? `<ul>${m.list.map(([a,b]) => `<li><b>${esc(a)} :</b> ${esc(b)}</li>`).join('')}</ul>` : `<p>${esc(m.text)}</p>`}
-      <div class="soon"><i></i>La vidéo de Jérôme sur ce sujet arrive bientôt</div>
-    </article>`).join('');
+  // Avis clients : encadrés vides, à remplacer par les vidéos YouTube (id) + prénom, métier, résultat.
+  const avis = [{}, {}, {}, {}, {}];
+  const card = () => `<div class="rev"><div class="player empty"><span class="pl"></span></div><div class="meta"><span class="ln a"></span><span class="ln b"></span><span class="ln c"></span></div></div>`;
+  const revs = avis.map(card).join('');
+  document.getElementById('revs').innerHTML = revs + revs.replace(/class="rev"/g, 'class="rev" aria-hidden="true"');
 
-  const vids = [1,2,3,4,5];
-  document.getElementById('vids').innerHTML = vids.map(n => `
-    <div class="vid"><span class="play" aria-hidden="true"></span><div><b>Témoignage client ${n}</b><small>Vidéo à intégrer</small></div></div>`).join('');
-  const track = document.getElementById('vids');
-  document.querySelectorAll('.navs button').forEach(b => b.addEventListener('click', () => {
-    track.scrollBy({left: Number(b.dataset.d) * (track.firstElementChild.offsetWidth + 16), behavior: 'smooth'});
-  }));
+  // Partenaires (doublés pour la boucle)
+  const parts = [["macompta.png","macompta.fr",""],["indy.png","Indy",""],["qonto.png","Qonto","big"],["shine.png","Shine","big"],["orus.png","Orus","sm"]];
+  const p = parts.map(([f,a,c]) => `<div class="logo ${c}"><img src="assets/partners/${f}" alt="${a}" /></div>`).join('');
+  const twice = p + p.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
+  document.getElementById('parts').innerHTML = twice + twice;
 
-  document.getElementById('f').addEventListener('submit', e => {
-    e.preventDefault();
-    document.getElementById('msg').style.display = 'block';
+  // Lecture sur place, sans quitter la page
+  const playOnClick = (el, make) => {
+    if (!el) return;
+    const go = e => { e.preventDefault(); el.innerHTML = ''; el.appendChild(make()); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.style.cursor = 'default'; el.removeEventListener('click', go); el.removeEventListener('keydown', key); };
+    const key = e => { if (e.key === 'Enter' || e.key === ' ') go(e); };
+    el.addEventListener('click', go); el.addEventListener('keydown', key);
+  };
+  playOnClick(document.getElementById('figaro'), () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/YO4C_KEUBbc?autoplay=1&rel=0&modestbranding=1';
+    f.title = 'Interview de Jérôme Jonnard — Le Figaro';
+    f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    return f;
   });
 
-  const els = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold: .12});
-    els.forEach(el => io.observe(el));
-  } else els.forEach(el => el.classList.add('in'));
+  // Déclic en Panique : s'active automatiquement quand le fichier vidéo est ajouté dans assets/
+  const pan = document.getElementById('panique');
+  fetch(pan.dataset.src, {method: 'HEAD'}).then(r => {
+    if (!r.ok) return;
+    pan.classList.remove('empty'); pan.querySelector('.soon').remove();
+    pan.setAttribute('role', 'button'); pan.tabIndex = 0;
+    playOnClick(pan, () => { const v = document.createElement('video'); v.src = pan.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; return v; });
+  }).catch(() => {});
 }
 </script>
 </body>
