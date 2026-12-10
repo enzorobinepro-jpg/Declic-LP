@@ -76,7 +76,10 @@ p{margin:0}
 .revs{display:grid;grid-template-columns:repeat(4,minmax(0,270px));gap:16px;justify-content:center}
 .rev{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 8px 12px}
 .rev .yt{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,var(--navy-2),var(--navy))}
+.rev .yt{aspect-ratio:9/16;border-radius:14px;box-shadow:none}
+.rev .yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rev .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rev .player .pl.sm{inset:auto 0 9% 0;margin:0 auto;width:58px;height:58px}
 .rev p{padding:10px 6px 0;font-size:13px;font-weight:600;line-height:1.3}
 .rev p span{display:block;color:var(--orange);letter-spacing:2px;font-size:12px}
 .rev .pl{width:46px;height:46px}.rev .pl::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
@@ -221,7 +224,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
 {
   // Avis clients : shorts YouTube intégrés directement dans la page
   const avis = ["5Dh9fTaI1PU","IvK8V5OuAGM","ecoWEc6ZT50","GF1aMXlsof0"];
-  document.getElementById('revs').innerHTML = avis.map(id => `<div class="rev"><div class="yt"><iframe src="https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1" title="Témoignage client Déclic" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p><span>★★★★★</span>Témoignage client</p></div>`).join('');
+  // Miniature maison + bouton play Déclic : le lecteur YouTube ne se charge qu'au clic
+  document.getElementById('revs').innerHTML = avis.map(id => `<div class="rev"><div class="yt player" data-yt="${id}" role="button" tabindex="0" aria-label="Lire le témoignage client"><img src="https://i.ytimg.com/vi/${id}/oardefault.jpg" alt="" loading="lazy" data-fb="https://i.ytimg.com/vi/${id}/hqdefault.jpg" /><span class="pl sm"></span></div><p><span>★★★★★</span>Témoignage client</p></div>`).join('');
+  // Si la miniature verticale n'existe pas (ou est l'image vide de YouTube, 120 px), on prend la miniature standard
+  document.querySelectorAll('.yt img').forEach(img => {
+    const fb = () => { if (img.dataset.fb) { img.src = img.dataset.fb; img.dataset.fb = ''; } else img.remove(); };
+    img.addEventListener('error', fb);
+    img.addEventListener('load', () => { if (img.naturalWidth <= 120) fb(); });
+  });
 
   // Dates du Déclic Tour (reprises de declic-entrepreneurs.fr/declic-tour) : à mettre à jour à chaque nouvelle date
   const dates = [["PARIS","17 déc. 2026"],["BORDEAUX","21 janv. 2027"],["NANTES","18 févr. 2027"],["PARIS","25 mars 2027"],["LILLE","29 avr. 2027"],["NICE","17 juin 2027"],["MARSEILLE","22 juil. 2027"]];
@@ -241,6 +251,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
     const key = e => { if (e.key === 'Enter' || e.key === ' ') go(e); };
     el.addEventListener('click', go); el.addEventListener('keydown', key);
   };
+  document.querySelectorAll('.yt[data-yt]').forEach(el => playOnClick(el, () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + el.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = 'Témoignage client Déclic';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    return f;
+  }));
   playOnClick(document.getElementById('figaro'), () => {
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube.com/embed/YO4C_KEUBbc?autoplay=1&rel=0&modestbranding=1&playsinline=1';
