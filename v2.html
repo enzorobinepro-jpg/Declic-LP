@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Déclic — Avant notre échange</title>
+<title>Déclic — Avant ton rendez-vous</title>
 <meta name="description" content="Avant notre échange : l'interview de Jérôme Jonnard dans Le Figaro, les avis de nos clients et l'écosystème Déclic." />
 <meta name="robots" content="noindex" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +35,7 @@ p{margin:0}
 
 /* premier écran : Figaro */
 .hero{background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(22px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3.5vw,44px);align-items:center}
-.hero h1{font-size:clamp(28px,3.8vw,46px);font-weight:700}
+.hero h1{font-size:clamp(28px,3.4vw,42px);font-weight:700}
 .hero .lead{color:#c8d2dd;margin-top:14px;max-width:460px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chips span{font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 12px;white-space:nowrap}
@@ -101,6 +101,13 @@ p{margin:0}
 .logo.big img{max-height:84px;max-width:170px}
 .logo.sm img{max-height:32px}
 
+.rdv{background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(22px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,40px);align-items:center}
+.rdv h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin-top:8px}
+.rdv ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}
+.rdv li{counter-increment:n;position:relative;padding-left:44px;color:#c8d2dd;font-size:15px}
+.rdv li b{color:#fff;display:block}
+.rdv li::before{content:counter(n);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:14px}
+@media(max-width:880px){.rdv{grid-template-columns:minmax(0,1fr)}}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
 .draft{background:#fff6e6;color:#6b4a00;font-size:12.5px;text-align:center;padding:6px 16px}
 
@@ -120,15 +127,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
 <div class="wrap">
   <header class="top">
     <a class="brand" href="https://www.declic-entrepreneurs.fr/"><img src="assets/logo.jpg" alt="" /><span>DÉCLIC<small>ENTREPRENEURS</small></span></a>
-    <p>À regarder avant notre échange</p>
+    <p>Ton rendez-vous approche · 5 minutes à prendre avant</p>
   </header>
 
   <!-- 1. FIGARO -->
   <section class="hero">
     <div>
-      <span class="k">VU DANS LE FIGARO ÉCONOMIE</span>
-      <h1 style="margin-top:10px">Avant notre échange, <span class="or">découvre qui va t'accompagner.</span></h1>
-      <p class="lead">Jérôme Jonnard, ancien contrôleur des impôts, explique au Figaro ce qu'on ne dit jamais aux entrepreneurs sur leur fiscalité.</p>
+      <span class="k">AVANT TON RENDEZ-VOUS</span>
+      <h1 style="margin-top:10px">Tu paies peut‑être trop. <span class="or">Un ex-contrôleur des impôts t'explique pourquoi.</span></h1>
+      <p class="lead">Jérôme Jonnard a passé des années de l'autre côté : aux impôts, puis à l'URSSAF. Dans cette interview pour Le Figaro, il explique ce que personne ne dit aux entrepreneurs sur leur fiscalité. Regarde-la avant le rendez-vous : on ira directement à ton cas.</p>
       <div class="chips">
         <span><b>2 000+</b> entrepreneurs accompagnés</span>
         <span><b>30,7 M€</b> économisés</span>
@@ -141,14 +148,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
         <span class="tag">Le Figaro<small>Économie</small></span>
         <span class="pl"></span>
       </div>
-      <p class="cap">L'interview de Jérôme Jonnard · Le Figaro Économie</p>
+      <p class="cap">Interview de Jérôme Jonnard · Le Figaro Économie</p>
     </div>
   </section>
 
   <!-- 2. AVIS CLIENTS -->
   <section class="sec">
     <div class="sh">
-      <div><h2>Ils l'ont fait avant toi</h2><p>Des entrepreneurs racontent leur avant / après, en vidéo.</p></div>
+      <div><h2>Ils avaient les mêmes doutes que toi.</h2><p>Trop beau pour être vrai ? Pas le bon moment ? Ils se sont posé les mêmes questions. Écoute ce qu'ils en disent aujourd'hui.</p></div>
       <span class="stars" aria-label="5 étoiles">★★★★★</span>
     </div>
     <div class="marquee" id="revWrap" style="--t:40s"><div class="track" id="revs"></div></div>
@@ -156,18 +163,18 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
 
   <!-- 3. DÉCLIC EN VRAI -->
   <section class="sec">
-    <div class="sh"><div><h2>Mais Déclic, ce n'est pas seulement derrière un écran. <span class="or">C'est aussi en vrai.</span></h2></div></div>
+    <div class="sh"><div><h2>Déclic, ce n'est pas qu'un écran. <span class="or">C'est une équipe qui va sur le terrain.</span></h2></div></div>
     <div class="real">
       <article class="card tour">
         <span class="k">DÉCLIC TOUR · LES RENCONTRES ENTRE ENTREPRENEURS</span>
-        <h3>Le prochain déclic. <span class="or">Ensemble. En vrai.</span></h3>
-        <p>Chaque mois, une étape en France. On quitte les écrans pour se retrouver, partager nos expériences et prendre du recul sur la vie d'entrepreneur.</p>
+        <h3>On vient à la rencontre <span class="or">des entrepreneurs.</span></h3>
+        <p>Chaque mois, une nouvelle ville de France. Des entrepreneurs en face à face, des questions concrètes et des réponses claires. Tu ne parles pas à un site internet : tu parles à des gens que tu peux croiser en vrai.</p>
         <figure class="map"><img src="assets/declic-tour-map.svg" alt="Carte de France du Déclic Tour" /><figcaption>Les rencontres Déclic, partout en France.</figcaption></figure>
       </article>
       <article class="card pan">
         <span class="k">LA SÉRIE <b>DÉCLIC EN PANIQUE</b></span>
         <h3>Quand l'entreprise vacille, par où commencer&nbsp;?</h3>
-        <p>Une facture attend, un client tarde à payer, et les décisions s'accumulent. Avec Déclic en Panique, nous allons chez des entrepreneurs en difficulté pour les aider à sauver leur entreprise.</p>
+        <p>Une facture attend, un client tarde à payer, les décisions s'accumulent. Dans cette série, l'équipe Déclic va chez des entrepreneurs en difficulté pour les aider à sauver leur entreprise. Sur le terrain, devant la caméra.</p>
         <div class="player" id="panique" data-src="assets/declic-en-panique.mp4" role="button" tabindex="0" aria-label="Lire la bande-annonce de Déclic en Panique">
           <img src="assets/declic-en-panique-poster.jpg" alt="" />
           <span class="tag">Déclic en Panique<small>Bande-annonce · 1 min 24</small></span>
@@ -180,8 +187,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
 
   <!-- 4. PARTENAIRES -->
   <section class="sec partners">
-    <div class="sh"><div><h2>Mais Déclic, c'est aussi <span class="or">une équipe de partenaires.</span></h2></div></div>
+    <div class="sh"><div><h2>Et autour de nous, <span class="or">des partenaires que tu connais sûrement déjà.</span></h2></div></div>
     <div class="marquee" style="--t:28s"><div class="track" id="parts"></div></div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="sec rdv">
+    <div class="rdv-h">
+      <span class="k">LE JOUR DU RENDEZ-VOUS</span>
+      <h2>Pour repartir avec une réponse claire sur ton cas</h2>
+    </div>
+    <ol>
+      <li><b>Prends le rendez-vous au calme.</b> Un vrai moment pour toi, pas entre deux appels.</li>
+      <li><b>Aie tes chiffres en tête.</b> Ton chiffre d'affaires et ce que tu paies aujourd'hui en impôts et en URSSAF.</li>
+      <li><b>Ton conjoint ou ton associé décide avec toi ?</b> Invite-le. Il aura les vraies réponses, pas un résumé.</li>
+    </ol>
   </section>
 </div>
 
