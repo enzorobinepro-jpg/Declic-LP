@@ -70,12 +70,13 @@ p{margin:0}
 @keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
 
 /* avis clients (encadrés vides en attendant les vidéos) */
-.rev{width:clamp(240px,26vw,300px);flex:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px 10px 14px}
-.rev .player{border-radius:14px;box-shadow:none}
+.rev{width:clamp(190px,18vw,220px);flex:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 8px 12px}
+.rev .player{aspect-ratio:9/16;border-radius:14px;box-shadow:none;background:linear-gradient(150deg,var(--navy-2),var(--navy))}
+.rev .player img{opacity:.92}
+.rev p{padding:10px 6px 0;font-size:13px;font-weight:600;line-height:1.3}
+.rev p span{display:block;color:var(--orange);letter-spacing:2px;font-size:12px}
+.marquee.playing .track{animation-play-state:paused}
 .rev .pl{width:46px;height:46px}.rev .pl::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
-.rev .meta{padding:12px 6px 0;display:grid;gap:7px}
-.rev .ln{height:10px;border-radius:6px;background:#e9edf2}
-.rev .ln.a{width:55%;height:12px;background:#dfe4ea}.rev .ln.b{width:80%}.rev .ln.c{width:35%}
 
 /* Déclic en vrai */
 .real{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -110,14 +111,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
 }
 @media(max-width:600px){
   .top p{display:none}
-  .rev{width:230px}.logo{width:140px;height:64px}
+  .rev{width:180px}.logo{width:140px;height:64px}
   .photos{min-height:160px}
 }
 </style>
 </head>
 <body>
 
-<div class="draft">Maquette V1 — avis clients et photos du Tour à venir</div>
+<div class="draft">Maquette V1 — photos du Tour et bande-annonce Déclic en Panique à venir</div>
 
 <div class="wrap">
   <header class="top">
@@ -153,7 +154,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
       <div><h2>Ils l'ont fait avant toi</h2><p>Des entrepreneurs racontent leur avant / après, en vidéo.</p></div>
       <span class="stars" aria-label="5 étoiles">★★★★★</span>
     </div>
-    <div class="marquee" style="--t:45s"><div class="track" id="revs"></div></div>
+    <div class="marquee" id="revWrap" style="--t:40s"><div class="track" id="revs"></div></div>
   </section>
 
   <!-- 3. DÉCLIC EN VRAI -->
@@ -190,9 +191,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
 
 <script>
 {
-  // Avis clients : encadrés vides, à remplacer par les vidéos YouTube (id) + prénom, métier, résultat.
-  const avis = [{}, {}, {}, {}, {}];
-  const card = () => `<div class="rev"><div class="player empty"><span class="pl"></span></div><div class="meta"><span class="ln a"></span><span class="ln b"></span><span class="ln c"></span></div></div>`;
+  // Avis clients : shorts YouTube (non répertoriés)
+  const avis = ["5Dh9fTaI1PU","IvK8V5OuAGM","ecoWEc6ZT50","GF1aMXlsof0"];
+  const card = id => `<div class="rev"><div class="player" data-yt="${id}" role="button" tabindex="0" aria-label="Lire le témoignage client"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()" /><span class="pl"></span></div><p><span>★★★★★</span>Témoignage client</p></div>`;
   const revs = avis.map(card).join('');
   document.getElementById('revs').innerHTML = revs + revs.replace(/class="rev"/g, 'class="rev" aria-hidden="true"');
 
@@ -209,6 +210,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
     const key = e => { if (e.key === 'Enter' || e.key === ' ') go(e); };
     el.addEventListener('click', go); el.addEventListener('keydown', key);
   };
+  const revWrap = document.getElementById('revWrap');
+  revWrap.querySelectorAll('[data-yt]').forEach(el => playOnClick(el, () => {
+    revWrap.classList.add('playing');
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = 'Témoignage client Déclic';
+    f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    return f;
+  }));
   playOnClick(document.getElementById('figaro'), () => {
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/YO4C_KEUBbc?autoplay=1&rel=0&modestbranding=1';
