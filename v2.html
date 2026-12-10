@@ -86,6 +86,7 @@ p{margin:0}
 .tour{background:var(--navy);color:#fff}.tour p{color:#c8d2dd}
 .pan{background:#fff;border:1px solid var(--line)}.pan p{color:var(--muted)}
 .pan .k{color:var(--navy)}
+.pan .player{margin-top:auto}
 .pan .k b{background:var(--orange);color:var(--navy);border-radius:6px;padding:1px 7px;margin-left:4px}
 .map{flex:1;margin:4px 0 0;background:#fff;border-radius:200px 200px 22px 22px;padding:18px 18px 12px;display:flex;flex-direction:column;justify-content:center;min-height:0}
 .map img{width:100%;max-width:330px;margin:0 auto;height:auto}
@@ -115,8 +116,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
 </style>
 </head>
 <body>
-
-<div class="draft">Maquette V1 — bande-annonce Déclic en Panique à venir</div>
 
 <div class="wrap">
   <header class="top">
@@ -169,10 +168,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
         <span class="k">LA SÉRIE <b>DÉCLIC EN PANIQUE</b></span>
         <h3>Quand l'entreprise vacille, par où commencer&nbsp;?</h3>
         <p>Une facture attend, un client tarde à payer, et les décisions s'accumulent. Avec Déclic en Panique, nous allons chez des entrepreneurs en difficulté pour les aider à sauver leur entreprise.</p>
-        <div class="player empty" id="panique" data-src="assets/declic-en-panique.mp4" aria-label="Lire la bande-annonce de Déclic en Panique">
-          <span class="pl"></span><span class="soon">Bande-annonce à intégrer</span>
+        <div class="player" id="panique" data-src="assets/declic-en-panique.mp4" role="button" tabindex="0" aria-label="Lire la bande-annonce de Déclic en Panique">
+          <img src="assets/declic-en-panique-poster.jpg" alt="" />
+          <span class="tag">Déclic en Panique<small>Bande-annonce · 1 min 24</small></span>
+          <span class="pl"></span>
         </div>
-        <p class="cap" style="color:var(--muted);margin-top:-4px">La bande-annonce · Déclic en Panique</p>
+        
       </article>
     </div>
   </section>
@@ -226,14 +227,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
     return f;
   });
 
-  // Déclic en Panique : s'active automatiquement quand le fichier vidéo est ajouté dans assets/
+  // Déclic en Panique : vidéo hébergée avec la page, lecture sur place
   const pan = document.getElementById('panique');
-  fetch(pan.dataset.src, {method: 'HEAD'}).then(r => {
-    if (!r.ok) return;
-    pan.classList.remove('empty'); pan.querySelector('.soon').remove();
-    pan.setAttribute('role', 'button'); pan.tabIndex = 0;
-    playOnClick(pan, () => { const v = document.createElement('video'); v.src = pan.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; return v; });
-  }).catch(() => {});
+  playOnClick(pan, () => { const v = document.createElement('video'); v.src = pan.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; return v; });
 }
 </script>
 </body>
