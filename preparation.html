@@ -36,6 +36,8 @@ p{margin:0}
 /* premier écran : Figaro */
 .hero{background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(22px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3.5vw,44px);align-items:center}
 .hero h1{font-size:clamp(28px,3.4vw,42px);font-weight:700}
+.nw{white-space:nowrap}
+.sh h2.one .big{font-size:1.15em}
 .hero .lead{color:#c8d2dd;margin-top:14px;max-width:460px}
 .cap{font-size:13px;color:#8fa0b3;margin-top:10px}
 .cap.fig{font-size:14.5px;color:#fff}
@@ -107,7 +109,7 @@ p{margin:0}
 .partners .sh{padding:0 clamp(18px,2.6vw,28px)}
 .logo{flex:none;width:180px;height:84px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:10px 18px;overflow:hidden}
 .logo img{max-height:40px;max-width:140px;width:auto;object-fit:contain}
-.logo.big img{max-height:84px;max-width:170px}
+.logo.sq img{max-height:54px}
 .logo.sm img{max-height:32px}
 
 .ask{background:var(--orange);border-radius:var(--r);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center}
@@ -136,9 +138,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
   .hero .player{order:-1}
 }
 @media(max-width:600px){
+  .hero h1{font-size:min(28px,6.6vw)}
+  .sh h2.one{font-size:min(22px,5.1vw);white-space:nowrap}
+  .cap.fig{font-size:min(14.5px,3.6vw)}
+  .player .pl.sm{width:46px;height:46px;bottom:6%;left:4.5%}.player .pl.sm::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
   .top p{display:none}
   .revs{grid-template-columns:repeat(2,minmax(0,1fr));width:auto;left:auto;transform:none}
-  .rev:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}.logo{width:140px;height:64px}
+  .rev:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}.logo{width:140px;height:64px;padding:8px 14px}.logo img{max-height:32px;max-width:108px}.logo.sq img{max-height:44px}.logo.sm img{max-height:26px}
 }
 </style>
 </head>
@@ -153,7 +159,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
   <!-- 1. FIGARO -->
   <section class="hero">
     <div>
-      <h1>Tu paies peut‑être trop. <span class="or">Un ex‑contrôleur des impôts t'explique pourquoi.</span></h1>
+      <h1><span class="nw">Tu paies peut‑être trop.</span> <span class="or">Un ex‑contrôleur des impôts t'explique pourquoi.</span></h1>
       <p class="lead">Jérôme Jonnard a passé des années de l'autre côté : aux impôts, puis à l'URSSAF. Dans cette interview pour Le Figaro, il explique ce que personne ne dit aux entrepreneurs sur leur fiscalité. Regarde-la avant le rendez-vous : on ira directement à ton cas.</p>
     </div>
     <div>
@@ -161,14 +167,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
         <img src="assets/figaro-miniature.jpg" alt="" />
         <span class="pl sm"></span>
       </div>
-      <p class="cap fig">Interview de Jérôme Jonnard pour <b>Le Figaro</b> Économie</p>
+      <p class="cap fig">Interview de Jérôme Jonnard pour <span class="nw"><b>Le Figaro</b> Économie</span></p>
     </div>
   </section>
 
   <!-- 2. AVIS CLIENTS -->
   <section class="sec">
     <div class="sh">
-      <div><h2>Ces entrepreneurs ont eu <span class="or">le Déclic.</span></h2><p>Ils avaient les mêmes doutes que toi. Avant / après : ils te racontent ce que Déclic a changé pour eux.</p></div>
+      <div><h2 class="one">Ces entrepreneurs ont eu <span class="or big">le Déclic.</span></h2><p>Ils avaient les mêmes doutes que toi. Avant / après : ils te racontent ce que Déclic a changé pour eux.</p></div>
       <span class="stars" aria-label="5 étoiles">★★★★★</span>
     </div>
     <div class="revs" id="revs"></div>
@@ -179,7 +185,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
     <div class="sh"><div><h2>Déclic, ce n'est pas que derrière un écran. <span class="or">C'est une équipe qui va sur le terrain.</span></h2></div></div>
     <div class="real">
       <article class="card tour">
-        <span class="k">DÉCLIC TOUR · LES RENCONTRES ENTRE ENTREPRENEURS</span>
+        <span class="k">DÉCLIC TOUR<br />LES RENCONTRES ENTRE ENTREPRENEURS</span>
         <h3>On vient à la rencontre <span class="or">des entrepreneurs.</span></h3>
         <p>Chaque mois, une nouvelle ville de France. Des entrepreneurs en face à face, des questions concrètes et des réponses claires. Tu ne parles pas à un site internet : tu parles à des gens que tu peux croiser en vrai.</p>
         <figure class="map"><img src="assets/declic-tour-map.svg" alt="Carte de France du Déclic Tour" /><figcaption>Les rencontres Déclic, partout en France.</figcaption></figure>
@@ -241,7 +247,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
   document.getElementById('dates').innerHTML = d + d.replace(/class="date"/g,'class="date" aria-hidden="true"');
 
   // Partenaires (doublés pour la boucle)
-  const parts = [["macompta.png","macompta.fr",""],["indy.png","Indy",""],["qonto.png","Qonto","big"],["shine.png","Shine","big"],["orus.png","Orus","sm"]];
+  const parts = [["macompta.png","macompta.fr",""],["indy.png","Indy",""],["qonto-logo.png","Qonto",""],["shine-logo.png","Shine","sq"],["orus.png","Orus","sm"]];
   const p = parts.map(([f,a,c]) => `<div class="logo ${c}"><img src="assets/partners/${f}" alt="${a}" /></div>`).join('');
   const twice = p + p.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
   document.getElementById('parts').innerHTML = twice + twice;
