@@ -35,7 +35,8 @@ p{margin:0}
 
 /* premier écran : Figaro */
 .hero{background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(22px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3.5vw,44px);align-items:center}
-.hero h1{font-size:clamp(28px,3.4vw,42px);font-weight:700}
+.hero>div:first-child{container-type:inline-size}
+.hero h1{font-size:min(42px,calc(100cqi / 11.9));font-weight:700}
 .nw{white-space:nowrap}
 .sh h2.one .big{font-size:1.15em}
 .hero .lead{color:#c8d2dd;margin-top:14px;max-width:460px}
@@ -138,7 +139,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 34px}
   .hero .player{order:-1}
 }
 @media(max-width:600px){
-  .hero h1{font-size:min(28px,6.6vw)}
   .sh h2.one{font-size:min(22px,5.1vw);white-space:nowrap}
   .cap.fig{font-size:min(14.5px,3.6vw)}
   .player .pl.sm{width:46px;height:46px;bottom:6%;left:4.5%}.player .pl.sm::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
